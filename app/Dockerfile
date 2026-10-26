@@ -7,7 +7,6 @@ RUN npm ci
 
 COPY . .
 ARG VITE_API_BASE_URL
-ARG VITE_URBAIN_API_KEY
 RUN npm run build
 
 # Runtime stage

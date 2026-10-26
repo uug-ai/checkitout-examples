@@ -49,6 +49,8 @@ defines a `tickets` array with a `productId` and `label` for each checkout optio
 Jazz Cats Festival has two options: Wild Card (product `4`) and Concertvoucher N9
 (product `44`). Other events retain their single product `16` option. Coin prices
 are fetched by the widget when the selected ticket is opened.
+The demo places its public integration key directly in each button's
+`data-api-key`; no token environment variable or repository secret is needed.
 
 ```tsx
 {event.tickets.map(ticket => (
@@ -59,7 +61,7 @@ are fetched by the widget when the selected ticket is opened.
     data-event-id={event.id}
     data-event-name={event.name}
     data-product-id={ticket.productId}
-    data-api-key={import.meta.env.VITE_URBAIN_API_KEY}
+    data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
   >
     {ticket.label}
   </button>
@@ -75,10 +77,10 @@ cost from the Checkitout API:
   class="checkout-plugin"
   data-event-id="jazz-cats"
   data-event-name="Jazz Cats"
-  data-product-id="16"
+  data-product-id="4"
   data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
 >
-  Buy tickets
+  Wild Card
 </button>
 ```
 
@@ -90,11 +92,16 @@ Attribute reference:
 | `data-event-id` | Recommended | Your event, product, plan, or item identifier. |
 | `data-event-name` | Recommended | Human-readable name for the item being purchased. |
 | `data-product-id` | Yes | Numeric Urbain product ID used to retrieve the current coin price. |
-| `data-api-key` | No | Public production Urbain integration key for the product. Sent to CheckItOut API as `X-API-Key`; omitted keys use the backend's configured `URBAIN_API_KEY`. |
+| `data-api-key` | No | Public production Urbain integration key for checkout. Forwarded as `X-API-Key` for products, login, registration, and task loading. Omitted keys require the optional backend `URBAIN_API_KEY` fallback. |
 
 The widget and API must both support `X-API-Key`; deploy the updated API and
 widget bundle together. Keys in HTML are visible to visitors, so only use keys
 intended for public widget integrations.
+
+The key is scoped to the selected button's checkout; opening a different button
+selects that button's key. When `data-api-key` is set, no backend integration-key
+environment variable is required. Profile and task-subscription requests use the
+authenticated user's Bearer token instead.
 
 ## React integration example
 
@@ -120,7 +127,7 @@ export function CheckoutButton({ event, ticket }: CheckoutButtonProps) {
       data-event-id={event.id}
       data-event-name={event.name}
       data-product-id={ticket.productId}
-      data-api-key={import.meta.env.VITE_URBAIN_API_KEY}
+      data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
     >
       {ticket.label}
     </button>
@@ -132,14 +139,16 @@ Because the widget uses delegated click handling, you do not need a React effect
 
 ## Local development
 
-Copy `app/.env.example` to `app/.env.local` and set `VITE_URBAIN_API_KEY` to
-your public Urbain integration key. Ticket buttons expose this value through
-`data-api-key`, which the widget sends to CheckItOut API as `X-API-Key`.
-Set `VITE_API_BASE_URL=http://localhost:8000/api` to use the updated local backend,
-and configure that backend's `URBAIN_API_KEY` with the same production key.
-The local file is Git-ignored, but the key is visible to visitors. Never use
-Azure OpenAI keys or private credentials here. Restart Vite after environment
-changes, and set the variable before building for deployment.
+The example ticket buttons already contain the public Urbain integration key
+as a plain-text `data-api-key` attribute. The widget forwards it to CheckItOut API
+as `X-API-Key`; no `VITE_URBAIN_API_KEY` setting is required.
+
+To override the API URL, copy `app/.env.example` to `app/.env.local`.
+`VITE_API_BASE_URL=http://localhost:8000/api` selects the updated local backend.
+Only clients without a button key need the backend `URBAIN_API_KEY` fallback.
+Local environment files are Git-ignored; restart Vite after changing them.
+Button keys are visible to visitors, so never use Azure OpenAI keys or private
+credentials here.
 
 In VS Code, select **CheckItOut Examples** in Run and Debug to start the app at
 `http://localhost:5174`, or **CheckItOut Examples + API** to launch the updated
@@ -163,23 +172,24 @@ npm run build
 
 ### Container releases
 
-Set the repository secret `VITE_URBAIN_API_KEY` to the public production
-integration key before publishing a release. Optionally set the repository
-variable `VITE_API_BASE_URL` to override the production CheckItOut proxy URL.
-The release workflow passes both values to the Docker build. Local environment
-files are excluded from the Docker build context.
+No API-token repository secret or Docker build argument is required: the demo's
+public integration key is included in the button source. Optionally set the
+repository variable `VITE_API_BASE_URL` to override the production CheckItOut
+proxy URL. The release workflow passes that value to the Docker build. Local
+environment files are excluded from the Docker build context.
 
-For a manual container build, export those variables in your shell and run:
+For a manual container build with an API URL override, export it in your shell
+and run:
 
 ```sh
 docker build \
   --build-arg VITE_API_BASE_URL="$VITE_API_BASE_URL" \
-  --build-arg VITE_URBAIN_API_KEY="$VITE_URBAIN_API_KEY" \
   -t checkitout-examples app
 ```
 
-These are frontend build-time values. Rebuild the app or container after
-changing them; setting them only on the running Nginx container has no effect.
+The API URL is a frontend build-time value, and the public key is part of the
+button source. Rebuild the app or container after changing either; setting
+environment variables only on the running Nginx container has no effect.
 
 ## Updating the bundled widget
 
