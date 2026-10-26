@@ -2,8 +2,8 @@ export const events = [
   {
     id: 'jazz-cats',
     tickets: [
-      { productId: 4, label: 'Wild Card' },
-      { productId: 44, label: 'Concertvoucher N9' },
+      { productId: 48, label: 'Duur ticket' },
+      { productId: 49, label: 'Goedkoop ticket' },
     ],
     date: '28 maart \'26',
     slug: '28.03.26',

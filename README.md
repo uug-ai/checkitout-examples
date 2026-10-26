@@ -46,8 +46,8 @@ The plugin auto-initializes when the script loads. It listens for clicks on any 
 
 Use `data-*` attributes on the trigger element for checkout context. Each event
 defines a `tickets` array with a `productId` and `label` for each checkout option.
-Jazz Cats Festival has two options: Wild Card (product `4`) and Concertvoucher N9
-(product `44`). Other events retain their single product `16` option. Coin prices
+Jazz Cats Festival has two options: Duur ticket (product `48`) and Goedkoop ticket
+(product `49`). Other events retain their single product `16` option. Coin prices
 are fetched by the widget when the selected ticket is opened.
 The demo places its public integration key directly in each button's
 `data-api-key`; no token environment variable or repository secret is needed.
@@ -77,10 +77,10 @@ cost from the Checkitout API:
   class="checkout-plugin"
   data-event-id="jazz-cats"
   data-event-name="Jazz Cats"
-  data-product-id="4"
+  data-product-id="48"
   data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
 >
-  Wild Card
+  Duur ticket
 </button>
 ```
 
@@ -199,3 +199,14 @@ Copy a new plugin build into the example before publishing:
 cp ../checkitout/checkout-plugin/dist/checkout-plugin.umd.cjs app/public/assets/checkout-plugin.umd.js
 cp ../checkitout/checkout-plugin/dist/checkout-plugin.css app/public/assets/checkout-plugin.css
 ```
+
+The app adds a content-derived `?v=` version to the widget's JavaScript and CSS
+URLs, so updating either bundled file changes its browser cache key. Nginx also
+requires the app HTML to be revalidated before reuse.
+
+If product lookup works but login returns `Urbain API key is not configured`,
+inspect the failed login request in browser developer tools: it must include
+`X-API-Key` from the selected button. Confirm the page loads the versioned widget
+script, not an older unversioned bundle. Redeploy the updated API and examples
+together, then hard-refresh or open a private window once to discard older
+cached HTML.

@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -14,12 +17,23 @@ export default defineConfig(({ mode }) => {
       react(),
       {
         name: 'checkout-plugin-config',
-        transformIndexHtml() {
-          return [{
-            tag: 'script',
-            children: `window.CheckoutPluginConfig = ${JSON.stringify({ apiBaseUrl })}`,
-            injectTo: 'head-prepend',
-          }]
+        transformIndexHtml(html) {
+          for (const filename of ['checkout-plugin.umd.js', 'checkout-plugin.css']) {
+            const assetUrl = `/assets/${filename}`
+            const version = createHash('sha256')
+              .update(readFileSync(resolve(process.cwd(), 'public', assetUrl.slice(1))))
+              .digest('hex')
+              .slice(0, 16)
+            html = html.replaceAll(`"${assetUrl}"`, `"${assetUrl}?v=${version}"`)
+          }
+          return {
+            html,
+            tags: [{
+              tag: 'script',
+              children: `window.CheckoutPluginConfig = ${JSON.stringify({ apiBaseUrl })}`,
+              injectTo: 'head-prepend',
+            }],
+          }
         },
       },
     ],
