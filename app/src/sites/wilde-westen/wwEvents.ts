@@ -2,8 +2,8 @@ export const events = [
   {
     id: 'jazz-cats',
     tickets: [
-      { productId: 48, label: 'Duur ticket' },
-      { productId: 49, label: 'Goedkoop ticket' },
+      { productId: 44, label: 'Duur ticket' },
+      { productId: 4, label: 'Goedkoop ticket' },
     ],
     date: '28 maart \'26',
     slug: '28.03.26',
@@ -23,7 +23,7 @@ export const events = [
   },
   {
     id: 'dotan',
-    tickets: [{ productId: 16, label: 'koop tickets' }],
+    tickets: [{ productId: 4, label: 'koop tickets' }],
     date: '27.06.26',
     slug: '27.06.26',
     name: 'Dotan',
@@ -40,7 +40,7 @@ export const events = [
   },
   {
     id: 'terry-riley',
-    tickets: [{ productId: 16, label: 'koop tickets' }],
+    tickets: [{ productId: 4, label: 'koop tickets' }],
     date: '28.06.26',
     slug: '28.06.26',
     name: 'Terry Riley: In C / G.A.M.E. & Ensemble 0',
@@ -57,7 +57,7 @@ export const events = [
   },
   {
     id: 'buffalo-tom',
-    tickets: [{ productId: 16, label: 'koop tickets' }],
+    tickets: [{ productId: 4, label: 'koop tickets' }],
     date: '14.10.26',
     slug: '14.10.26',
     name: 'Buffalo Tom',
@@ -74,7 +74,7 @@ export const events = [
   },
   {
     id: 'girls-go-wild',
-    tickets: [{ productId: 16, label: 'koop tickets' }],
+    tickets: [{ productId: 4, label: 'koop tickets' }],
     date: '24.04.26',
     slug: '24.04.26',
     name: 'Girls Go Wild: Rosie Stuart + TJE + Toya K',
