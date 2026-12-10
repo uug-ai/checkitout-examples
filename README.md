@@ -46,9 +46,11 @@ The plugin auto-initializes when the script loads. It listens for clicks on any 
 
 Use `data-*` attributes on the trigger element for checkout context. Each event
 defines a `tickets` array with a `productId` and `label` for each checkout option.
-Jazz Cats Festival has two options: Duur ticket (product `48`) and Goedkoop ticket
-(product `49`). Other events retain their single product `16` option. Coin prices
-are fetched by the widget when the selected ticket is opened.
+Jazz Cats Festival has two options: Duur ticket (product `44`, N9 concert voucher)
+and Goedkoop ticket (product `4`, Wild Card). Other events use product `4`. These are
+the products of the "Check It Out" community in production Urbain; a product ID
+that doesn't exist there shows the widget's "Oeps" error screen. Coin prices are
+fetched by the widget when the selected ticket is opened.
 The demo places its public integration key directly in each button's
 `data-api-key`; no token environment variable or repository secret is needed.
 
@@ -77,7 +79,7 @@ cost from the Checkitout API:
   class="checkout-plugin"
   data-event-id="jazz-cats"
   data-event-name="Jazz Cats"
-  data-product-id="48"
+  data-product-id="44"
   data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
 >
   Duur ticket
