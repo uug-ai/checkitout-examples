@@ -51,6 +51,9 @@ and Goedkoop ticket (product `4`, Wild Card). Other events use product `4`. Thes
 the products of the "Check It Out" community in production Urbain; a product ID
 that doesn't exist there shows the widget's "Oeps" error screen. Coin prices are
 fetched by the widget when the selected ticket is opened.
+The buttons set `data-include-muntuit="true"`, so the task list also shows
+volunteer tasks shared by the main Muntuit community (Urbain's default is to
+leave them out).
 The demo places its public integration key directly in each button's
 `data-api-key`; no token environment variable or repository secret is needed.
 
@@ -81,6 +84,7 @@ cost from the Checkitout API:
   data-event-name="Jazz Cats"
   data-product-id="44"
   data-api-key="YOUR_PUBLIC_URBAIN_API_KEY"
+  data-include-muntuit="true"
 >
   Duur ticket
 </button>

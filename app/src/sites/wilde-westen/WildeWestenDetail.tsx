@@ -78,6 +78,7 @@ export default function WildeWestenDetail() {
               data-event-name={event.name}
               data-product-id={ticket.productId}
               data-api-key="x0GPyYhPHFzeGTRgZfA0LEdt3eYi2rgQv6EUHimb"
+              data-include-muntuit="true"
             >
               {ticket.label}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
